@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+
+    <!-- 設定網頁文字編碼 -->
+    <meta charset="utf-8" />
+
+    <!-- 設定網頁顯示比例 -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <!-- 瀏覽器分頁標題 -->
+    <title>CodeBreaker | 密碼破譯挑戰</title>
+
+    <!-- 載入 CSS 樣式表 -->
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <!-- 顯示各個 View 的網頁內容 -->
+    @RenderBody()
+
+    <!-- 載入各頁面需要的額外程式 -->
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+/* 整體網頁設定 */
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: #0b1120;
+    color: #ffffff;
+    font-family: "Microsoft JhengHei", sans-serif;
+}
+
+/* 遊戲主要區域 */
+.game-container {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 35px;
+}
+
+/* 遊戲標題 */
+h1 {
+    color: #5eead4;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+/* 副標題 */
+h2, h3 {
+    text-align: center;
+}
+
+/* 關卡與分數 */
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    color: #5eead4;
+    margin-bottom: 20px;
+}
+
+/* 密碼卡片 */
+.question-box {
+    background-color: #111d30;
+    border: 1px solid #30455b;
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* 加密文字 */
+.cipher-text {
+    color: #5eead4;
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 8px;
+}
+
+/* 提示文字 */
+.hint {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+/* 答案輸入框 */
+input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    background-color: #111d30;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+/* 提交答案按鈕 */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #2dd4bf;
+    color: #0b1120;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    /* 滑鼠移到按鈕時變色 */
+    button:hover {
+        background-color: #5eead4;
+    }
+
+/* 答題結果 */
+.result {
+    text-align: center;
+    margin-top: 20px;
+    color: #5eead4;
+}
+
+/* 超連結 */
+a {
+    color: #94a3b8;
+    text-decoration: none;
+}
+
+    /* 滑鼠移到超連結時變色 */
+    a:hover {
+        color: #5eead4;
+    }
+    
+/* 重新開始按鈕區域 */
+.restart {
+    text-align: center;
+    margin-top: 25px;
+}
+/* 關卡進度條背景 */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #263449;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* 已完成的關卡進度 */
+.progress-fill {
+    height: 100%;
+    background-color: #2dd4bf;
+    border-radius: 10px;
+}
+
+/* 答對時顯示綠色 */
+.correct {
+    color: #4ade80;
+}
+
+/* 答錯時顯示紅色 */
+.wrong {
+    color: #f87171;
+}
+
+/* 機密任務標籤 */
+.secret-label {
+    text-align: center;
+    color: #94a3b8;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+/* 遊戲圖示 */
+.game-icon {
+    text-align: center;
+    font-size: 60px;
+    margin: 25px 0;
+}
+
+/* 遊戲介紹文字 */
+.intro {
+    text-align: center;
+    color: #94a3b8;
+}
+
+/* 任務說明卡片 */
+.mission-box {
+    background-color: #111d30;
+    border: 1px solid #30455b;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 30px 0;
+}
+
+    /* 任務說明文字 */
+    .mission-box p {
+        color: #94a3b8;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+/* 開始遊戲按鈕 */
+.start-button {
+    display: block;
+    background-color: #2dd4bf;
+    color: #0b1120;
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+    /* 滑鼠移到開始按鈕時 */
+    .start-button:hover {
+        background-color: #5eead4;
+        color: #0b1120;
+    }
+
+/* 遊戲頁尾 */
+.game-footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 35px;
+}

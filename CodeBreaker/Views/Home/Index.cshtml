@@ -1,0 +1,118 @@
+﻿<!-- 遊戲主要區域 -->
+<div class="game-container">
+
+    <!-- 遊戲主標題 -->
+    <h1>CODEBREAKER</h1>
+
+    <!-- 遊戲副標題 -->
+    <h3>密碼破譯挑戰</h3>
+
+    <!-- 判斷是否完成全部關卡 -->
+    @if (ViewBag.Finish == true)
+    {
+        <!-- 通關畫面 -->
+        <div class="question-box">
+
+            <h2>🏆 恭喜你成功通關！</h2>
+
+            <p>你已經破解所有機密訊息</p>
+
+            <!-- 顯示最終積分 -->
+            <h2 class="cipher-text">
+                @ViewBag.Score / 50
+            </h2>
+
+        </div>
+    }
+    else
+    {
+        <!-- 顯示關卡與積分 -->
+        <div class="game-info">
+            <span>LEVEL：@ViewBag.Level / 5</span>
+            <span>SCORE：@ViewBag.Score</span>
+        </div>
+
+
+        <!-- 密碼題目卡片 -->
+        <div class="question-box">
+
+            <p>ENCRYPTED MESSAGE</p><!-- 關卡進度條 -->
+            <div class="progress-bar">
+
+                <!-- 根據目前積分設定進度條寬度 -->
+                <div class="progress-fill"
+                     style="width: @(ViewBag.Score * 2)%;">
+                </div>
+
+            </div>
+            <!-- 顯示加密後的文字 -->
+            <h2 class="cipher-text">
+                @ViewBag.Code
+            </h2>
+
+            <!-- 顯示位移量提示 -->
+            <p class="hint">
+                提示：將每個英文字母往前移 @ViewBag.Key 位。
+            </p>
+
+        </div>
+
+        <!-- 使用 POST 傳送玩家答案 -->
+        <form action="/Home/Index" method="post">
+
+            <!-- 答案輸入框 -->
+            <input type="text"
+                   name="Answer"
+                   placeholder="請輸入破解後的答案..."
+                   autocomplete="off"
+                   required>
+
+            <!-- 提交答案按鈕 -->
+            <button type="submit">
+                提交答案 →
+            </button>
+
+        </form>
+
+        <!-- 根據答題結果顯示不同顏色 -->
+        @if (ViewBag.Msg == "答對了！獲得 10 分！")
+        {
+            <div class="result correct">
+                @ViewBag.Msg
+            </div>
+        }
+        else if (ViewBag.Msg == "答案錯誤，請再試一次！")
+        {
+            <div class="result wrong">
+                @ViewBag.Msg
+            </div>
+        }
+        else
+        {
+            <!-- 遊戲操作選項 -->
+            <div class="restart">
+
+                <!-- 重新開始遊戲 -->
+                <a asp-controller="Home" asp-action="Restart">
+                    ↻ 重新開始
+                </a>
+
+                &nbsp; | &nbsp;
+
+                <!-- 返回遊戲介紹首頁 -->
+                <a asp-controller="Home" asp-action="Back">
+                    返回首頁
+                </a>
+
+            </div>
+        }
+    }
+
+    <!-- 重新開始遊戲 -->
+    <div class="restart">
+        <a asp-controller="Home" asp-action="Restart">
+            ↻ 重新開始
+        </a>
+    </div>
+
+</div>
